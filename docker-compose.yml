@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  rembg:
+    build: .
+    ports:
+      - "3289:8080"
+    volumes:
+      - ./input:/data/input
+      - ./output:/data/output
+    restart: unless-stopped

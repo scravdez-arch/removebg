@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Background Remover</title>
+  <style>
+    body { font-family: Arial; padding: 30px; }
+    img { max-width: 300px; margin: 10px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+<h2>Background Removal (CPU, Free)</h2>
+
+<form method="POST" enctype="multipart/form-data">
+  <input type="file" name="images" multiple required>
+  <br><br>
+  <button type="submit">Upload & Process</button>
+</form>
+
+{% if results %}
+<h3>Results</h3>
+{% for t, w in results %}
+  <div>
+    <p>Transparent:</p>
+    <img src="/download?path={{t}}">
+    <br>
+    <a href="/download?path={{t}}">Download PNG</a>
+
+    <p>White background:</p>
+    <img src="/download?path={{w}}">
+    <br>
+    <a href="/download?path={{w}}">Download JPG</a>
+  </div>
+{% endfor %}
+{% endif %}
+
+</body>
+</html>
